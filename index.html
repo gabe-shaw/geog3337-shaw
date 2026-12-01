@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT 1: the text shown on the browser tab -->
+  <title>Your Name | Economic Geography Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600&family=Nunito:ital,wght@0,200;0,400;0,700;1,200;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- COLORS: change these to restyle the whole site ---------- */
+    :root {
+      --background: #000000;
+      --text: #ffffff;
+      --muted: #d3d3d3;
+      --accent: #a6761d;      /* bronze */
+      --highlight: #ffd700;   /* gold, used on hover */
+      --line: #444444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2 { font-family: 'Bitter', serif; font-weight: 600; line-height: 1.25; }
+    h1 { font-size: clamp(1.6rem, 3.5vw, 2.35rem); margin: 0; }
+    h2 { font-size: 1.5rem; margin: 0 0 0.75rem; }
+    a { color: var(--muted); }
+    a:hover { color: var(--highlight); }
+
+    /* ---------- Header and tabs ---------- */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    .button {
+      display: inline-block;
+      padding: 0.5rem 1.2rem;
+      border: 1.5px solid var(--text);
+      border-radius: 7.5px;
+      color: var(--text);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .button:hover, .button:focus-visible { color: var(--highlight); border-color: var(--highlight); }
+    nav .button[aria-current="page"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000;
+      font-weight: 700;
+    }
+
+    /* ---------- Pages ---------- */
+    main { flex: 1; width: 100%; padding: 2rem; }
+    .page[hidden] { display: none; }
+    .text-column { max-width: 46rem; margin: 0 auto; }
+    .text-column section { margin-bottom: 2.5rem; }
+
+    /* Project pages: PDF on the left, summary on the right */
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .project aside { font-size: 0.95rem; }
+    .project aside h3 {
+      margin: 1.25rem 0 0.25rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .project aside p { margin: 0 0 0.5rem; }
+
+    .viewer iframe {
+      width: 100%;
+      height: 80vh;
+      border: 1px solid var(--line);
+      border-radius: 7.5px;
+      background: #222;
+    }
+    .viewer-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+    .missing {
+      padding: 2rem;
+      border: 1.5px dashed var(--accent);
+      border-radius: 7.5px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 1rem 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-style: italic;
+      font-weight: 200;
+      color: var(--muted);
+    }
+
+    /* On narrow screens, stack the summary above the PDF */
+    @media (max-width: 800px) {
+      header, main { padding: 1rem; }
+      .project { grid-template-columns: 1fr; }
+      .project aside { order: -1; }
+      .viewer iframe { height: 65vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- EDIT 2: your portfolio title -->
+    <h1>Your Name: Economic Geography Portfolio</h1>
+
+    <!-- EDIT 3: rename the tabs if you like. Do not change the href values. -->
+    <nav aria-label="Portfolio sections">
+      <a class="button" href="#home">Home</a>
+      <a class="button" href="#project1">Project 1</a>
+      <a class="button" href="#project2">Project 2</a>
+      <a class="button" href="#project3">Project 3</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div class="page" id="home">
+      <div class="text-column">
+
+        <section>
+          <!-- EDIT 4: short introduction -->
+          <h2>About this portfolio</h2>
+          <p>Hello, I am [your name], a [year and major] at [university]. This portfolio collects three mini-projects I completed in [course name and semester].</p>
+          <p>[One or two sentences on what you are interested in and what a visitor will find here.]</p>
+        </section>
+
+        <section>
+          <h2>Projects</h2>
+          <!-- EDIT 5: project titles and a one-line description of each -->
+          <ul>
+            <li><a href="#project1">[Project 1 title]</a>: [one-line description]</li>
+            <li><a href="#project2">[Project 2 title]</a>: [one-line description]</li>
+            <li><a href="#project3">[Project 3 title]</a>: [one-line description]</li>
+          </ul>
+        </section>
+
+        <section>
+          <!-- EDIT 6: reflection, about 300 words. Each <p>...</p> is one paragraph. -->
+          <h2>Reflection</h2>
+          <p>[What connects your three projects? Name a shared question, place, process, or method.]</p>
+          <p>[What did you learn about economic geography this semester? Point to specific moments in your projects.]</p>
+          <p>[What would you ask or do next?]</p>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ==================== PROJECT 1 ==================== -->
+    <div class="page" id="project1" hidden>
+      <div class="project">
+
+        <!-- EDIT 7: change the file name in data-pdf to match your PDF exactly -->
+        <div class="viewer" data-pdf="pdfs/project1.pdf" data-title="Project 1"></div>
+
+        <aside>
+          <!-- EDIT 8: summary of Project 1 -->
+          <h2>[Project 1 title]</h2>
+          <h3>Question</h3>
+          <p>[What did you set out to understand?]</p>
+          <h3>Data and methods</h3>
+          <p>[Sources, years, and tools you used.]</p>
+          <h3>Main takeaway</h3>
+          <p>[What did you find, and why does it matter?]</p>
+
+          <!-- OPTIONAL: link to a map, dataset, code, or web tool.
+               To use it, delete the arrow lines around it and change the address.
+          <h3>Related files</h3>
+          <p><a href="https://example.com" target="_blank" rel="noopener">View the interactive map</a></p>
+          -->
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- ==================== PROJECT 2 ==================== -->
+    <div class="page" id="project2" hidden>
+      <div class="project">
+
+        <!-- EDIT 9: PDF file name for Project 2 -->
+        <div class="viewer" data-pdf="pdfs/project2.pdf" data-title="Project 2"></div>
+
+        <aside>
+          <!-- EDIT 10: summary of Project 2 -->
+          <h2>[Project 2 title]</h2>
+          <h3>Question</h3>
+          <p>[What did you set out to understand?]</p>
+          <h3>Data and methods</h3>
+          <p>[Sources, years, and tools you used.]</p>
+          <h3>Main takeaway</h3>
+          <p>[What did you find, and why does it matter?]</p>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- ==================== PROJECT 3 ==================== -->
+    <div class="page" id="project3" hidden>
+      <div class="project">
+
+        <!-- EDIT 11: PDF file name for Project 3 -->
+        <div class="viewer" data-pdf="pdfs/project3.pdf" data-title="Project 3"></div>
+
+        <aside>
+          <!-- EDIT 12: summary of Project 3 -->
+          <h2>[Project 3 title]</h2>
+          <h3>Question</h3>
+          <p>[What did you set out to understand?]</p>
+          <h3>Data and methods</h3>
+          <p>[Sources, years, and tools you used.]</p>
+          <h3>Main takeaway</h3>
+          <p>[What did you find, and why does it matter?]</p>
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- EDIT 13: footer -->
+  <footer>Created by [Your Name] | [Course name] | [Semester and year]</footer>
+
+  <!-- You should not need to edit anything below this line. -->
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const tabs = document.querySelectorAll('nav a');
+
+    // Build the PDF viewer the first time a project page is opened
+    async function loadViewer(viewer) {
+      if (viewer.dataset.loaded) return;
+      viewer.dataset.loaded = 'yes';
+      const file = viewer.dataset.pdf;
+      const url = encodeURI(file);
+
+      // On the live site, show a helpful message if the PDF is not there
+      if (location.protocol.startsWith('http')) {
+        try {
+          const response = await fetch(url, { method: 'HEAD' });
+          if (response.status === 404) {
+            const note = document.createElement('div');
+            note.className = 'missing';
+            note.textContent = 'No PDF found at "' + file + '". Check the folder name, file name, and capital letters.';
+            viewer.appendChild(note);
+            return;
+          }
+        } catch (error) { /* if the check fails, try to show the PDF anyway */ }
+      }
+
+      const frame = document.createElement('iframe');
+      frame.src = url;
+      frame.title = viewer.dataset.title + ' PDF';
+      viewer.appendChild(frame);
+
+      const links = document.createElement('div');
+      links.className = 'viewer-links';
+      links.innerHTML = '<a class="button" target="_blank" rel="noopener">Open PDF in new tab</a>' +
+                        '<a class="button" download>Download PDF</a>';
+      links.querySelectorAll('a').forEach(a => a.href = url);
+      viewer.appendChild(links);
+    }
+
+    // Show the page named in the address bar (for example, yoursite/#project2)
+    function showPage() {
+      const requested = location.hash.slice(1);
+      const current = [...pages].find(page => page.id === requested) || pages[0];
+
+      pages.forEach(page => page.hidden = page !== current);
+      tabs.forEach(tab => {
+        if (tab.getAttribute('href') === '#' + current.id) tab.setAttribute('aria-current', 'page');
+        else tab.removeAttribute('aria-current');
+      });
+
+      const viewer = current.querySelector('.viewer');
+      if (viewer) loadViewer(viewer);
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('hashchange', showPage);
+    showPage();
+  </script>
+</body>
+</html>
